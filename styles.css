@@ -217,6 +217,9 @@ body{
 .gh-line{display:flex;flex-direction:column-reverse;gap:2px;min-width:0}
 .gh-label{color:var(--ink2);font-size:11px;letter-spacing:.02em}
 .gh-value{font-family:var(--font-display);font-size:17px;font-weight:500;line-height:1.1;white-space:nowrap}
+/* 無法讀取時第二欄是 repo 名稱，長度不定，需可換行以免撐寬頁面 */
+.gh-line:has(.error) + .gh-line{grid-column:2 / -1}
+.gh-line:has(.error) + .gh-line .gh-value{white-space:normal;overflow-wrap:anywhere}
 .gh-value[class*="activity-"]::before,.gh-value.error::before{
   content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:2px;
   border:1.5px solid var(--ink);background:var(--ink);
