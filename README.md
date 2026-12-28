@@ -30,9 +30,9 @@
 - 超過 180 天未 push：久未更新
 - API 讀取失敗：無法讀取
 
-API（同一帳號一次抓完，不逐一查 repo）：
+API（同一帳號整批列出，每頁 100 個，滿頁就讀下一頁，最多 5 頁）：
 ```
-https://api.github.com/users/rita112025-cpu/repos?per_page=100&sort=pushed
+https://api.github.com/users/rita112025-cpu/repos?per_page=100&sort=pushed&page={page}
 ```
 
 非本帳號的 repo（例如 upstream fork 來源）才走單一查詢：
@@ -50,7 +50,7 @@ https://api.github.com/repos/{owner}/{repo-name}
 5. localStorage 快取 60 分鐘
 6. 無 token、無登入、無後端
 
-**為什麼不逐一查 repo**：未登入的 GitHub API 每小時每 IP 只有 60 次。90 個工具逐一查，一次冷載入就用掉 90 次（超過上限），重新整理一次就全部變「無法讀取」。改成列表端點後，一次載入只花 1～2 次。
+**為什麼不逐一查 repo**：未登入的 GitHub API 每小時每 IP 只有 60 次。90 個工具逐一查，一次冷載入就用掉 90 次（超過上限），重新整理一次就全部變「無法讀取」。改成列表端點後，本帳號每 100 個 repo 只花 1 次，其他帳號的 repo 各花 1 次。
 
 ## 目前收錄工具 (104 個)
 

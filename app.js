@@ -119,6 +119,8 @@ let activeGithubStatus = "全部狀態";
 const CACHE_KEY = "rita-github-cache";
 // 未登入的 GitHub API 每小時 60 次，工具數已接近上限，快取拉長避免重新整理就讀不到
 const CACHE_TTL = 60*60*1000;
+const REPOS_PER_PAGE = 100;
+const MAX_REPO_PAGES = 5;
 const CACHE_CLOCK_SKEW = 60*1000;
 const FUTURE_TIME_TOLERANCE = 24*60*60*1000;
 const ISO_TIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
@@ -227,16 +229,23 @@ async function fetchRepoStatus(tool){
     return data;
   }
 }
-// 一次抓回帳號下所有公開 repo：逐一查 43 個會直接打爆未登入的每小時 60 次額度
-async function fetchOwnerRepos(owner,now){
+async function fetchOwnerReposPage(owner,page){
   try{
-    const url = `https://api.github.com/users/${owner}/repos?per_page=100&sort=pushed`;
+    const url = `https://api.github.com/users/${owner}/repos?per_page=${REPOS_PER_PAGE}&sort=pushed&page=${page}`;
     const res = await fetch(url,{headers:{"Accept":"application/vnd.github.v3+json"}});
     if(!res.ok) return null;
     const list = await res.json();
-    if(!Array.isArray(list)) return null;
-    const map = new Map();
-    const cache = loadCache();
+    return Array.isArray(list)?list:null;
+  }catch{return null;}
+}
+// 一次抓回帳號下所有公開 repo：逐一查 43 個會直接打爆未登入的每小時 60 次額度
+// 滿一頁就繼續讀下一頁；中途失敗時保留已讀到的頁
+async function fetchOwnerRepos(owner,now){
+  const map = new Map();
+  const cache = loadCache();
+  for(let page=1;page<=MAX_REPO_PAGES;page++){
+    const list = await fetchOwnerReposPage(owner,page);
+    if(!list) break;
     for(const raw of list){
       if(!raw||typeof raw.name!=="string") continue;
       const data = normalizeRepoData(raw,now);
@@ -244,9 +253,10 @@ async function fetchOwnerRepos(owner,now){
       map.set(raw.name.toLowerCase(),data);
       cache[`${owner}/${raw.name}`]={data,timestamp:now};
     }
-    saveCache(cache);
-    return map;
-  }catch{return null;}
+    if(list.length<REPOS_PER_PAGE) break;
+  }
+  saveCache(cache);
+  return map;
 }
 async function fetchAllStatuses(){
   const now = Date.now();
@@ -268,7 +278,7 @@ async function fetchAllStatuses(){
     }else{
       const map = await fetchOwnerRepos(owner,now);
       ownerTools.forEach(t=>{
-        const data = map?.get(t.repo.toLowerCase());
+        const data = map.get(t.repo.toLowerCase());
         githubDataMap.set(t.repo,data??{error:true,repoKey:`${owner}/${t.repo}`});
       });
     }
