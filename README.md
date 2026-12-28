@@ -52,7 +52,7 @@ https://api.github.com/repos/{owner}/{repo-name}
 
 **為什麼不逐一查 repo**：未登入的 GitHub API 每小時每 IP 只有 60 次。90 個工具逐一查，一次冷載入就用掉 90 次（超過上限），重新整理一次就全部變「無法讀取」。改成列表端點後，一次載入只花 1～2 次。
 
-## 目前收錄工具 (104 個)
+## 目前收錄工具 (111 個)
 
 常用 Prompt：PROMPT-LIBRARY, gpt6-astra-prompts, ai-prompt-deck, work-prompts, ai-web-design-cheatsheet, chatgpt-cheatsheet-zh-TW, awesome-gpt-image-2（fork）
 Codex 工具：codex-skills-hub, local-workspace-mcp（upstream：arumwu/local-workspace-mcp，Alpha／研究中）, rita-codex-skills, vibe-coding-work-db, dsh-starter, local-notebook, openchatx-mcp（fork）, open-code-review（fork）, Codync（fork）
@@ -61,7 +61,7 @@ Claude Code 分工：claude-dual-session-prompts, claude-skill-deck, claude-guid
 AI 實驗 / Demo：zsgc-store, TradingAgents（fork）, LongCat-Avatar-Cloud, gods-eye-view（fork）, Prd-Governance, rita-ai-workbench-cli-edition, Hyperforge, Meitu_Xiuxiu, coffe_shop, STAR-WARS-STRIKE, Go, BeatCraft
 工程 / 報價工具：taiwan-construction-quote-tools (實際 repo: construction-quote-tools), tw-construction-quote-parser, boq-quote-cleaner, mep-boq-toolkit, aisecc
 SCADA / CAD 工程：evidence-first, scada-revit-guide, navisworks-scada-routing-guide, ct-expansion-guide, cable-tray-designer, cable-tray-dynamic-block, autocad-router-diagnostics, Engineering_Route_Inspector, scada-decision-trace_pro, revit-crosscheck, cadcraft（fork）
-學習與資源：revit-low-voltage-learning-guide, revit-low-voltage-learning-guide-Literary-Edition, revit-weak-guide, astra-3d-resource-hub, taiwan-learning-hub, stock-prompt-lab, stock_public, ai-resource-hub, fullstack-blueprint, markdown-upgrade-guide, Ssdc-Glossary-V5-Final-Unfrozen_-, talkflow-speaking, free-ai-learning-roadmap-tw, ai-dev-repo-directory, vibe-coding-vault, ai-coding-welfare（fork）, awesome-llm-apps, github-top10
+學習與資源：revit-low-voltage-learning-guide, revit-low-voltage-learning-guide-Literary-Edition, revit-weak-guide, astra-3d-resource-hub, taiwan-learning-hub, stock-prompt-lab, stock_public, ai-resource-hub, fullstack-blueprint, markdown-upgrade-guide, Ssdc-Glossary-V5-Final-Unfrozen_-, talkflow-speaking, free-ai-learning-roadmap-tw, ai-dev-repo-directory, vibe-coding-vault, ai-coding-welfare（fork）, awesome-llm-apps, github-top10, PX4-Autopilot（外部專案）, ardupilot（外部專案）, betaflight（外部專案）, inav（外部專案）, esp-drone（外部專案）, agilicious（外部專案）, edgetx（外部專案）
 生活 / 其他：tainan-trip, tainan-trip_meta, japan_travel, yijing, curated-internet-explorer, neon-serpent, Pomodoro_Timer, Concat（fork）, boyangti-generator, Tetris, garden-whack-a-mole, mochi-jump, night-market-marbles, tarot, Minesweeper, bingo-game, jigsaw-puzzle, xiangqi, web-chess, echo, Garbage-Mountain-Moving-Company, The-Last-Metro, chinese-chess, Poker-Club, rain-lantern
 
 ## 本機開啟
@@ -120,4 +120,4 @@ git push -u origin main
 ## 重要
 
 - `Rita-Ai-V1.html` 為 React 預覽展示頁，含 `rita-ai-lab` 測試帳號與非正式工具，不列入正式 v1，請勿推送
-- 頁面透過 `index.html` 載入 Google Fonts（`fonts.googleapis.com`、`fonts.gstatic.com`），並呼叫 GitHub API 取得更新狀態；除此之外沒有其他外部依賴。帳號皆為 `rita112025-cpu`
+- 頁面透過 `index.html` 載入 Google Fonts（`fonts.googleapis.com`、`fonts.gstatic.com`），並呼叫 GitHub API 取得更新狀態；除此之外沒有其他外部依賴。除標明「外部專案」或「upstream」的項目外，收錄的 repo 帳號皆為 `rita112025-cpu`
